@@ -1,6 +1,6 @@
 # Tears demos
 
-Playable demos made with [Tears](https://tears-lang.org/). Each folder contains a standalone executable and its matching `.swt` map.
+Playable demos made with [Tears](https://tears-lang.org/). Each folder contains a standalone executable and its matching `.trs` map.
 
 ## [Skybreak](skybreak/)
 

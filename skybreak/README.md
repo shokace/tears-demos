@@ -15,7 +15,7 @@ chmod +x Skybreak
 ./Skybreak
 ```
 
-The game needs an X11 or XWayland display, `libX11.so.6` and glibc 2.34 or compatible. The executable includes all artwork and runs without the Tears editor or the [optional map](Skybreak.swt).
+The game needs an X11 or XWayland display, `libX11.so.6` and glibc 2.34 or compatible. The executable includes all artwork and runs without the Tears editor or the [optional map](Skybreak.trs).
 
 ## Controls
 
@@ -32,6 +32,8 @@ Red corners mark where a rocket will hit. Fly out of the box or roll through the
 
 ## Edit with Tears
 
-Keep `Skybreak` and `Skybreak.swt` together. With the [Tears](https://tears-lang.org/) developer kit installed, run `tears verify Skybreak.swt` to check the pair or `tears context Skybreak.swt missiles --depth 1` to explore the rocket logic.
+Keep `Skybreak` and `Skybreak.trs` together. With the [Tears](https://tears-lang.org/) developer kit (0.9.3 or later) installed, run `tears verify Skybreak.trs` to check the pair or `tears context Skybreak.trs missiles --depth 1` to explore the rocket logic.
+
+If you have an older two-file editor, rename just the map to `Skybreak.swt` and use that name in the commands above. Keep one map beside the executable. The game and map contents are unchanged.
 
 The game uses the [Tears 0.9.2](https://github.com/shokace/tears/tree/v0.9.2) Linux canvas host ([license](../notices/Tears-LICENSE.txt), [notice](../notices/Tears-NOTICE.txt)). The sunset artwork was created with OpenAI ImageGen.
