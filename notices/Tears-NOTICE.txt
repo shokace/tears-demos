@@ -1,0 +1,8 @@
+Tears
+Copyright 2026 the Tears contributors
+https://tears-lang.org/
+
+The Tears editor, agent skill and native runtime hosts are provided under
+the Apache License, Version 2.0. Copies of the license and this notice ship
+with the developer kit. Optional packages installed separately retain their
+own licenses. The Tears name and logo identify the project.
