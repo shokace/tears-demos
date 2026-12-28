@@ -1,9 +1,9 @@
 // This browser host only accepts the exact, reviewed Skybreak Linux image.
 // It reads the original x86-64 canvas entry in a private array. It has no OS,
 // system calls, file APIs, generated code or facility for loading other games.
-import { SLOT, CANVAS, WIDTH, HEIGHT, raster } from './raster.js?v=8579d67d';
+import { SLOT, CANVAS, WIDTH, HEIGHT, raster } from './raster.js?v=tears-f88cde2a';
 
-const PIN = '8579d67d180212ba3872f1263652944bcbab666e5e802b9ce952dcd9d2e70e72';
+const PIN = 'f88cde2aac2685ab2c689d82c436faf64445e6f8d880a4352b12bcec96bcf2a1';
 const BYTES = 534000, OFFSET = 8064, LENGTH = 522240;
 const STACK = 0x800000;
 const MODE = (CANVAS + 0x580008) >> 2;

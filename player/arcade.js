@@ -1,4 +1,4 @@
-import { openSkybreak } from './canvas.js?v=8579d67d';
+import { openSkybreak } from './canvas.js?v=tears-f88cde2a';
 
 const el = id => document.getElementById(id);
 const arcade = el('arcade'), screen = el('screen'), stage = el('stage');
@@ -230,7 +230,7 @@ function failure(error) {
   el('again').hidden = el('loading').hidden = false;
 }
 async function boot() {
-  const response = await fetch('./Skybreak?v=8579d67d', { credentials: 'omit', redirect: 'error' });
+  const response = await fetch('./Skybreak?v=tears-f88cde2a', { credentials: 'omit', redirect: 'error' });
   if (!response.ok) throw new Error('Game download failed');
   const bytes = await response.arrayBuffer();
   guest = await openSkybreak(bytes);
