@@ -1,9 +1,9 @@
 // This browser host only accepts the exact, reviewed Skybreak Linux image.
 // It reads the original x86-64 canvas entry in a private array. It has no OS,
 // system calls, file APIs, generated code or facility for loading other games.
-import { SLOT, CANVAS, WIDTH, HEIGHT, raster } from './raster.js';
+import { SLOT, CANVAS, WIDTH, HEIGHT, raster } from './raster.js?v=8579d67d';
 
-const PIN = '8498ea329511e1ecf71fb35060891ac8cfd455c91907d1ff90ad9f97fee119a3';
+const PIN = '8579d67d180212ba3872f1263652944bcbab666e5e802b9ce952dcd9d2e70e72';
 const BYTES = 534000, OFFSET = 8064, LENGTH = 522240;
 const STACK = 0x800000;
 const MODE = (CANVAS + 0x580008) >> 2;
@@ -57,6 +57,9 @@ export async function openSkybreak(file) {
         case 0x300: gfx.face(m[6] >> 2, m[1], m[0]); break;
         case 0x500: gfx.lens(m[8], m[9], m[10], m[0]); break;
         case 0x600: gfx.mask(m[8], m[9], m[10], m[0]); break;
+        case 0x1c00: gfx.band(m[8], m[9], m[10], m[11], m[0], m[2]); break;
+        case 0x1d00: m[0] = gfx.mix(m[0], m[2], m[1]); break;
+        case 0x1e00: gfx.slope(m[8], m[9], m[10], m[11], (m[3] - 128) >> 2, m[0], m[2]); break;
         case 0x4c00: gfx.shade(); break;
         default: {
           let op = u[pc++], rex = 0;

@@ -42,6 +42,45 @@ export function raster(buffer) {
     }
   }
 
+  // The game uses opaque colours and weights from 0 to 256. The unused
+  // byte between red and blue keeps their products separate.
+  function mix(ink, base, weight) {
+    const rb = (base & 0xff00ff) + ((((ink & 0xff00ff) - (base & 0xff00ff)) * weight) >> 8);
+    const g = (base & 0xff00) + ((((ink & 0xff00) - (base & 0xff00)) * weight) >> 8);
+    return 0xff000000 | (rb & 0xff00ff) | (g & 0xff00);
+  }
+
+  // Window heights arrive in 20.12 fixed point. Blend only the boundary
+  // pixels so a moving row doesn't snap when it crosses a pixel boundary.
+  function band(x0, top, x1, end, ink, base) {
+    if (top >= HEIGHT * 4096 || end <= 0) return;
+    const first = top >> 12, last = end >> 12;
+    const startWeight = 256 - ((top >>> 4) & 255), endWeight = (end >>> 4) & 255;
+    rect(x0, first, x1, first + 1, mix(ink, base, startWeight));
+    if (last > first + 1) rect(x0, first + 1, x1, last, ink);
+    if (endWeight) rect(x0, last, x1, last + 1, mix(ink, base, endWeight));
+  }
+
+  // The two ends of a side window are at different depths. Interpolate
+  // their top and bottom independently at the centre of each visible column.
+  function slope(x0, top, x1, end, right, ink, base) {
+    const span = x1 - x0;
+    if (span <= 0) return;
+    const dy0 = ((w[right] - top) / span) | 0;
+    const dy1 = ((w[right + 1] - end) / span) | 0;
+    top += (dy0 >> 1) - Math.min(x0, 0) * dy0;
+    end += (dy1 >> 1) - Math.min(x0, 0) * dy1;
+    x1 = Math.min(x1, WIDTH);
+    for (let x = Math.max(0, x0); x < x1; x++, top += dy0, end += dy1) {
+      if (top >= HEIGHT * 4096 || end <= 0) continue;
+      const first = top >> 12, last = end >> 12;
+      if (first >= 0) p[first * WIDTH + x] = mix(ink, base, 256 - ((top >>> 4) & 255));
+      for (let y = Math.max(0, first + 1); y < Math.min(last, HEIGHT); y++) p[y * WIDTH + x] = ink;
+      const weight = (end >>> 4) & 255;
+      if (weight && last < HEIGHT) p[last * WIDTH + x] = mix(ink, base, weight);
+    }
+  }
+
   function face(start, count, colour) {
     let top = HEIGHT, end = 0;
     for (let i = 0; i < count; i++) {
@@ -113,5 +152,5 @@ export function raster(buffer) {
     for (let i = 0; i < p.length; i++) p[i] = ((p[i] >>> 2) & 0x3f3f3f3f) + 0xc0200b04;
   }
 
-  return { rgba, expand, rect, face, lens, mask, shade };
+  return { rgba, expand, rect, mix, band, slope, face, lens, mask, shade };
 }

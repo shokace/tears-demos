@@ -2,6 +2,12 @@
 
 ## Play
 
+**[Play Skybreak in your browser](https://shokace.github.io/sweat-demos/skybreak/)** with a keyboard or touchscreen. No installation required.
+
+The [browser player](https://github.com/shokace/sweat-demos/tree/gh-pages/player) reads the same executable available below. It interprets the game’s flight and control logic and accelerates drawing in JavaScript.
+
+## Linux
+
 [Download Skybreak for Linux x86-64](https://raw.githubusercontent.com/shokace/sweat-demos/main/skybreak/Skybreak) or use the executable in this folder. Open a terminal in the game’s folder and run these commands.
 
 ```sh
@@ -19,6 +25,8 @@ The game needs an X11 or XWayland display, `libX11.so.6` and glibc 2.34 or compa
 | Space | Launch, roll during flight or retry after a crash |
 | Enter | Pause or resume |
 | Esc | Quit |
+
+On a touchscreen, tap **Launch**, drag to steer and tap **Roll** to dodge. Turn your phone sideways for a wider view.
 
 Red corners mark where a rocket will hit. Fly out of the box or roll through the impact when the blue bar is full.
 

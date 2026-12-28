@@ -1,4 +1,4 @@
-import { openSkybreak } from './canvas.js';
+import { openSkybreak } from './canvas.js?v=8579d67d';
 
 const el = id => document.getElementById(id);
 const arcade = el('arcade'), screen = el('screen'), stage = el('stage');
@@ -57,7 +57,9 @@ function tick(now) {
     credit = previous ? Math.min(credit + (now - previous), dt * 2) : dt;
     previous = now;
     let steps = 0;
-    while (credit >= dt) {
+    // Rounded display timestamps can put a frame a fraction of a millisecond
+    // early. Carry that debt forward instead of skipping and then doubling up.
+    while (credit >= dt - 1) {
       credit -= dt;
       if (nextPulse && nextPulse === lastPulse) advance(0);
       else {
@@ -228,7 +230,7 @@ function failure(error) {
   el('again').hidden = el('loading').hidden = false;
 }
 async function boot() {
-  const response = await fetch('./Skybreak', { credentials: 'omit', redirect: 'error' });
+  const response = await fetch('./Skybreak?v=8579d67d', { credentials: 'omit', redirect: 'error' });
   if (!response.ok) throw new Error('Game download failed');
   const bytes = await response.arrayBuffer();
   guest = await openSkybreak(bytes);
